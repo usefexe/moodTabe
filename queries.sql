@@ -37,3 +37,22 @@ SELECT * from morceaux WHERE annee_sortie BETWEEN '2020/1/1' and '2024/12/30';
 
   -- , je veux voir les playlists privées au mood study.
   SELECT * FROM playlist WHERE mood='chill' and status=0
+-- je veux voir les morceaux du plus récent au plus ancien.
+
+SELECT * FROM morceaux ORDER BY annee_sortie DESC;
+
+-- je veux voir le Top 5 des morceaux les plus écoutés.
+SELECT * FROM morceaux ORDER BY ecoutes desc LIMIT 5;
+
+-- je veux voir les 3 morceaux les plus courts.
+SELECT * FROM morceaux ORDER BY duree asc LIMIT 3;
+
+-- je veux voir les morceaux triés par genre, puis par titre.
+SELECT * FROM morceaux ORDER BY genre asc,titre desc;
+
+ -- je veux voir les 10 derniers morceaux ajoutés.
+ SELECT * FROM morceaux ORDER BY date_ajout desc LIMIT 10;
+
+
+ -- =================================**Niveau 4 — Calculer*=========================
+  -- je veux connaître le nombre total de morceaux.
