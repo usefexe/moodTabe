@@ -1,3 +1,5 @@
+
+-- ===============================niveau 1===========================
 -- veux voir tout le catalogue.
 SELECT * FROM morceaux;
 
@@ -74,3 +76,19 @@ SELECT * FROM morceaux ORDER BY genre asc,titre desc;
 
  -- je veux savoir combien de morceaux contient la playlist n°1.
 SELECT COUNT(*)  FROM morceaux WHERE id=1;
+
+-- ====================================**Niveau 5 — Regrouper :**===========================
+je veux connaître le nombre de morceaux par genre.
+SELECT COUNT(*) , genre FROM morceaux GROUP BY genre;
+
+-- je veux connaître les écoutes par artiste, du plus au moins écouté.
+SELECT SUM(ecoutes) as total , artiste FROM morceaux GROUP BY artiste ORDER BY total desc;
+
+-- , je veux voir les genres qui ont au moins 3 morceaux.
+SELECT count(*) as total ,genre from morceaux GROUP BY genre HAVING total>2;
+
+-- je veux connaître le nombre de morceaux de chaque playlist.
+SELECT COUNT(*),playlist_id FROM morceaux GROUP BY playlist_id;
+
+ -- je veux voir les playlists d'au moins 5 morceaux.
+SELECT COUNT(*) as tot,playlist_id FROM morceaux GROUP BY playlist_id HAVING tot>4;
