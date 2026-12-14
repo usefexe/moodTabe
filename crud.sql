@@ -24,3 +24,16 @@ WHERE id = p_idm ;
 end $$
 DELIMITER;
 CALL ajouterecoute(2)
+
+
+-- creation  d unprocedue pour suprimer un morceaux 
+
+DELIMITER $$
+CREATE Procedure delete_morceaux(in p_idm int)
+begin 
+DELETE FROM morceaux WHERE id= p_idm ;
+end $$
+DELIMITER ;
+CALL delete_morceaux(2)
+
+SELECT * from morceaux
