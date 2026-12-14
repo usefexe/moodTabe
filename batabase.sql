@@ -26,3 +26,6 @@ CREATE TABLE morceaux (
         ON DELETE CASCADE
         ON UPDATE CASCADE
 );
+ALTER TABLE morceaux
+ADD COLUMN ecoutes INT NOT NULL DEFAULT 0,
+ADD CONSTRAINT chk_ecoutes_positif CHECK (ecoutes >= 0);
