@@ -56,3 +56,21 @@ SELECT * FROM morceaux ORDER BY genre asc,titre desc;
 
  -- =================================**Niveau 4 — Calculer*=========================
   -- je veux connaître le nombre total de morceaux.
+  SELECT COUNT(*) as total_morceaux FROM morceaux ;
+
+   -- je veux connaître la durée moyenne, en secondes puis en minutes arrondies
+   SELECT SUM(duree) as total_minutes FROM morceaux; 
+   SELECT SUM(duree)/60 as total_minutes FROM morceaux;
+
+ -- je veux connaître la durée du morceau le plus long et du plus court.
+ SELECT MAX(duree) as max_duree FROM morceaux
+ SELECT MIN(duree) as max_duree FROM morceaux
+
+  -- je veux connaître le total des écoutes de la plateforme.
+  SELECT SUM(ecoutes) FROM morceaux;
+
+  -- je veux connaître la durée totale du catalogue en minutes.
+   SELECT SUM(duree)/60 as total_minutes FROM morceaux;
+
+ -- je veux savoir combien de morceaux contient la playlist n°1.
+SELECT COUNT(*)  FROM morceaux WHERE id=1;
