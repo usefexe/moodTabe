@@ -86,3 +86,4 @@ CREATE TABLE playlist_morceaux (
         FOREIGN KEY (morceau_id) REFERENCES morceaux(id) 
         ON DELETE CASCADE ON UPDATE CASCADE
 );
+
