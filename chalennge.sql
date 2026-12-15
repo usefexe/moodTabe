@@ -41,3 +41,36 @@ JOIN playlist p on p.id=pm.playlist_id
 JOIN utilisateurs u on u.id=p.utilisateur_id
 GROUP BY p.nom,u.pseudo
 
+-- ====================## Niveau 7 — Requetes Imbriquees (Sous-requetes : IN, NOT IN, EXISTS, Comparaisons)===============
+-- je veux voir le titre, l'artiste et le nombre d'ecoutes des morceaux dont les ecoutes sont strictement superieures a la moyenne generale des ecoutes de toute la plateforme.
+SELECT titre , artiste FROM morceaux
+WHERE ecoutes >(SELECT AVG(ecoutes) FROM morceaux);
+
+-- je veux voir les morceaux du catalogue qui n'ont jamais ete ajoutes a aucune playlist (en utilisant une sous-requete avec `NOT IN` ou `NOT EXISTS`).
+SELECT * FROM morceaux 
+WHERE id not in(SELECT morceau_id FROM playlist_morceaux)
+
+ -- je veux voir le nom des playlists et le pseudo de leur createur dont la duree totale depasse la duree moyenne de toutes les playlists de la plateforme.
+ SELECT p.nom ,u.pseudo ,SUM(m.duree)  FROM playlist p
+ JOIN playlist_morceaux pm on pm.playlist_id=p.id
+ JOIN utilisateurs u on u.id=p.utilisateur_id
+ JOIN morceaux m on m.id=pm.morceau_id 
+ GROUP BY p.nom ,u.pseudo
+ HAVING SUM(m.duree)>(SELECT AVG(m.duree) from playlist_morceaux pm JOIN morceaux m ON m.id=pm.morceau_id );
+
+-- je veux voir le pseudo et l'email des utilisateurs qui possedent au moins une playlist contenant un morceau du genre `'Rap'` (en utilisant des sous-requetes imbriquees).
+SELECT pseudo , email  FROM  utilisateurs
+WHERE id in (
+ SELECT utilisateur_id FROM playlist WHERE id in(
+  SELECT playlist_id FROM playlist_morceaux
+  WHERE morceau_id in(
+   SELECT id FROM morceaux WHERE genre='Rap'
+  )
+  )
+)
+
+
+-- je veux voir pour chaque genre le titre, l'artiste et la duree du morceau le plus long de ce genre
+SELECT titre ,genre, duree from morceaux m
+WHERE duree=(SELECT MAX(duree) FROM morceaux m2 WHERE m2.genre=m.genre)
+

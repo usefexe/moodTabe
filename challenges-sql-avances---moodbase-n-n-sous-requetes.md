@@ -23,7 +23,6 @@ Ce document contient la suite des user stories pour maitriser les jointures comp
 10. **Auditeurs fans de Rap :** En tant que membre de l'equipe, je veux voir le pseudo et l'email des utilisateurs qui possedent au moins une playlist contenant un morceau du genre `'Rap'` (en utilisant des sous-requetes imbriquees).
 11. **Le morceau le plus long par genre :** En tant qu'utilisateur, je veux voir pour chaque genre le titre, l'artiste et la duree du morceau le plus long de ce genre (en utilisant une sous-requete correlee).
 12. **Createurs ultra-productifs :** En tant que membre de l'equipe, je veux voir le pseudo des utilisateurs qui ont cree strictement plus de playlists que la moyenne du nombre de playlists par utilisateur.
-
 ---
 
 ## Niveau 8 — Bonus Architecture (Vues et Procedures Stockees)
