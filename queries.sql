@@ -92,3 +92,5 @@ SELECT COUNT(*),playlist_id FROM morceaux GROUP BY playlist_id;
 
  -- je veux voir les playlists d'au moins 5 morceaux.
 SELECT COUNT(*) as tot,playlist_id FROM morceaux GROUP BY playlist_id HAVING tot>4;
+
+
