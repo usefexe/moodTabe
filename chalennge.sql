@@ -56,7 +56,7 @@ WHERE id not in(SELECT morceau_id FROM playlist_morceaux)
  JOIN utilisateurs u on u.id=p.utilisateur_id
  JOIN morceaux m on m.id=pm.morceau_id 
  GROUP BY p.nom ,u.pseudo
- HAVING SUM(m.duree)>(SELECT AVG(m.duree) from playlist_morceaux pm JOIN morceaux m ON m.id=pm.morceau_id );
+ HAVING  SUM(m.duree)>(SELECT AVG(m.duree) from playlist_morceaux pm JOIN morceaux m ON m.id=pm.morceau_id );
 
 -- je veux voir le pseudo et l'email des utilisateurs qui possedent au moins une playlist contenant un morceau du genre `'Rap'` (en utilisant des sous-requetes imbriquees).
 SELECT pseudo , email  FROM  utilisateurs
@@ -74,3 +74,6 @@ WHERE id in (
 SELECT titre ,genre, duree from morceaux m
 WHERE duree=(SELECT MAX(duree) FROM morceaux m2 WHERE m2.genre=m.genre)
 
+-- ====================================## Niveau 8 — Bonus Architecture (Vues et Procedures Stockees)==========================================
+CREATE VIEW v_details_playlists AS
+SELECT  p.nom , p.mood , u.pseudo ,count()
